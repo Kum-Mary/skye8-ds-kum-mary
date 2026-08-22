@@ -1,1 +1,1 @@
-# skye8-ds-kum-mary
+This repository holds a clean dataset that turns three school registry exports into clean and trustworthy analysis table
