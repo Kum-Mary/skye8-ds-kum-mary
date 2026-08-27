@@ -6,7 +6,6 @@ from sklearn.preprocessing import MinMaxScaler, StandardScaler
 
 
 def min_max_scale(x: np.ndarray) -> np.ndarray:
-    # sacle each column to [0,1] range
     x_min = np.min(x, axis=0)
     x_max = np.max(x, axis=0)
     return (x - x_min) / (x_max - x_min + 1e-8)
@@ -19,7 +18,6 @@ def z_score(x: np.ndarray) -> np.ndarray:
 
 
 def school_term_deviation(scores, school_ids, terms):
-    # score - mean(score of that school in that term) using broadcasting.
     _, school_idx = np.unique(school_ids, return_inverse=True)
     _, term_idx = np.unique(terms, return_inverse=True)
 
@@ -32,13 +30,11 @@ def school_term_deviation(scores, school_ids, terms):
 
 
 def school_pairwise_distance(profiles: np.ndarray) -> np.ndarray:
-    # Pairwise Euclidean distance using pure broadcasting.
     diff = profiles[:, None, :] - profiles[None, :, :]
     return np.sqrt((diff ** 2).sum(axis=-1))
 
 
 def school_pairwise_distance_loop(profiles: np.ndarray) -> np.ndarray:
-    # Slow loop version for benchmarking.
     n = len(profiles)
     dist = np.zeros((n, n))
     for i in range(n):

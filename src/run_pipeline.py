@@ -9,7 +9,8 @@ from typing import List
 
 
 class MissingColumnError(Exception):
-    """Raised when a requiredd column is missing form an input file"""
+    # Raised when a required column is missing form an input file
+    pass
 
 
 @dataclass
@@ -17,6 +18,7 @@ class PipelineConfig:
     raw_dir: Path
     out_dir: Path
     report_dir: Path
+    students_col: List[str]
 
     students_col: List[str]
     results_col: List[str]
@@ -27,7 +29,7 @@ class PipelineConfig:
 
 
 def setup_logging() -> None:
-    """Configure basic logging to the console"""
+    # Configure basic logging to the console
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s |  %(levelname)s | %(message)s",
@@ -36,7 +38,7 @@ def setup_logging() -> None:
 
 
 def validate_colums(df: pd.DataFrame, required: List[str], filename: str) -> None:
-    """Raise MissigColumnError if any required column is absent."""
+    # Raise MissigColumnError if any required column is absent.
     missing = [col for col in required if col not in df.columns]
     if missing:
         raise MissingColumnError(
@@ -45,7 +47,7 @@ def validate_colums(df: pd.DataFrame, required: List[str], filename: str) -> Non
 
 
 def load_csv(path: Path, required_cols: List[str]) -> pd.DataFrame:
-    """Load a csv and validate its column."""
+    # Load a csv and validate its column.
     logging.info("Loading %s", path.name)
     df = pd.read_csv(path)
     validate_colums(df, required_cols, path.name)
@@ -54,7 +56,7 @@ def load_csv(path: Path, required_cols: List[str]) -> pd.DataFrame:
 
 
 def parse_args() -> argparse.Namespace:
-    """Parse command-Line arguments."""
+    # Parse command-Line arguments.
     parser = argparse.ArgumentParser(
         description="Bamenda School Performance Data Pipeline - Stage B"
     )
@@ -65,7 +67,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def run_pipeline(config: PipelineConfig) -> None:
-    """orchestrate the ingestion steps."""
+    # orchestrate the ingestion steps
     logging.info("Starting pipeline")
     ...
     config.out_dir.mkdir(parents=True, exist_ok=True)
